@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>方馒头 · THE FUN DAMENTAL — 原创旅行</title>
+    <style>
+      @font-face {
+        font-family: Geist;
+        font-weight: 400;
+        src: url(geist400.ttf);
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Geist;
+        font-weight: 500;
+        src: url(geist500.ttf);
+        font-display: swap;
+      }
+      :root {
+        --ink: #0b1013;
+        --panel: rgba(14, 19, 23, 0.84);
+        --line: rgba(255, 255, 255, 0.08);
+        --hover: rgba(255, 255, 255, 0.065);
+        --text: #fff;
+        --soft: rgba(255, 255, 255, 0.74);
+        --muted: rgba(255, 255, 255, 0.6);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --morph: 0.5s;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Geist, Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: var(--ink);
+        color: var(--text);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      img {
+        display: block;
+      }
+      :focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .hero {
+        position: relative;
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: #1b2a30 url("river.png") center 45% / cover no-repeat;
+        animation: heroIn 2.4s var(--ease) both;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(6, 10, 12, 0.35),
+            rgba(6, 10, 12, 0) 22%
+          ),
+          linear-gradient(
+            to top,
+            rgba(6, 9, 11, 0.8),
+            rgba(6, 9, 11, 0.25) 30%,
+            rgba(6, 9, 11, 0) 55%
+          );
+      }
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        top: 44%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13.5px;
+        letter-spacing: 0.01em;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+        animation: fadeUp 1s var(--ease) 0.9s both;
+        white-space: nowrap;
+      }
+      .scroll-cue span:not(:nth-child(2)) {
+        opacity: 0.8;
+      }
+      @keyframes heroIn {
+        from {
+          transform: scale(1.08);
+          filter: brightness(0.6);
+        }
+        to {
+          transform: scale(1);
+          filter: brightness(1);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 10px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+      }
+      .header {
+        position: absolute;
+        top: 0;
+        inset-inline: 0;
+        z-index: 20;
+      }
+      .bar {
+        height: 76px;
+        padding: 0 clamp(20px, 3.4vw, 52px);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .logo {
+        display: inline-flex;
+        justify-self: start;
+        animation: fadeDown 0.9s var(--ease) 0.35s backwards;
+      }
+      .logo img {
+        filter: invert(1);
+        width: clamp(134px, 14vw, 202px);
+      }
+      .desktop-nav {
+        animation: fadeIn 0.9s ease 0.45s backwards;
+      }
+      .links,
+      .actions,
+      .trigger,
+      .plain-link,
+      .cta {
+        display: flex;
+        align-items: center;
+      }
+      .links {
+        padding: 0;
+        margin: 0;
+        gap: 26px;
+        list-style: none;
+        height: 76px;
+      }
+      .trigger,
+      .plain-link {
+        display: inline-flex;
+        gap: 6px;
+        padding: 8px 0;
+        font-size: 14.5px;
+        color: var(--soft);
+        transition: color 0.25s ease;
+      }
+      .trigger:hover,
+      .trigger[aria-expanded="true"],
+      .plain-link:hover {
+        color: #fff;
+      }
+      .trigger svg {
+        transition: transform 0.35s var(--ease);
+      }
+      .trigger[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .actions {
+        justify-self: end;
+        gap: 10px;
+        animation: fadeDown 0.9s var(--ease) 0.55s backwards;
+      }
+      .cta {
+        height: 32px;
+        padding: 0 15px;
+        border-radius: 999px;
+        background: #fff;
+        color: #0b0f12;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.25s;
+      }
+      .cta:hover {
+        background: #e9eef0;
+        transform: translateY(-1px);
+      }
+      .dd,
+      .sheet {
+        position: absolute;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(22px) saturate(140%);
+        -webkit-backdrop-filter: blur(22px) saturate(140%);
+      }
+      .dd {
+        --x: 0px;
+        --w: 400px;
+        --h: 300px;
+        --s: 0.97;
+        top: 64px;
+        left: 0;
+        width: var(--w);
+        height: var(--h);
+        transform: translateX(var(--x)) scale(var(--s));
+        transform-origin: 50% 0;
+        opacity: 0;
+        pointer-events: none;
+        box-shadow:
+          0 30px 70px -25px rgba(0, 0, 0, 0.65),
+          0 2px 10px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        transition:
+          transform var(--morph) var(--ease),
+          width var(--morph) var(--ease),
+          height var(--morph) var(--ease),
+          opacity 0.3s ease;
+      }
+      .dd.open {
+        --s: 1;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .dd.instant {
+        transition:
+          opacity 0.3s ease,
+          transform var(--morph) var(--ease);
+      }
+      .dd.instant.snap,
+      .panel.snap {
+        transition: none !important;
+      }
+      .panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        visibility: hidden;
+        filter: blur(8px);
+        transform: translateX(0);
+        transition:
+          opacity 0.26s ease,
+          transform var(--morph) var(--ease),
+          filter 0.4s ease,
+          visibility 0s linear var(--morph);
+      }
+      [data-state="exit-left"] {
+        transform: translateX(-56px);
+      }
+      [data-state="exit-right"] {
+        transform: translateX(56px);
+      }
+      [data-state="active"] {
+        opacity: 1;
+        visibility: visible;
+        filter: blur(0);
+        transform: translateX(0);
+        transition:
+          opacity 0.36s ease 0.06s,
+          transform var(--morph) var(--ease),
+          filter 0.45s ease 0.04s,
+          visibility 0s;
+      }
+      #p-discover {
+        width: 664px;
+        height: 358px;
+        display: grid;
+        grid-template-columns: 236px 1fr;
+      }
+      .d-list,
+      #p-regions {
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+        gap: 2px;
+      }
+      .d-item,
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 12px;
+        border-radius: 10px;
+      }
+      .d-item {
+        flex: 1;
+        transition: background 0.3s;
+      }
+      .d-item.is-active,
+      .r-link:is(:hover, :focus-visible),
+      .sheet a:is(:hover, :focus-visible) {
+        background: var(--hover);
+      }
+      strong {
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .panel span {
+        font-size: 13px;
+        line-height: 1.42;
+        color: var(--muted);
+      }
+      .d-media {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0 15px 15px 0;
+      }
+      .d-media::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 70px;
+        background: linear-gradient(
+          to right,
+          rgba(14, 19, 23, 0.55),
+          rgba(14, 19, 23, 0)
+        );
+        z-index: 2;
+      }
+      .panel img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .d-media img {
+        opacity: 0;
+        transform: scale(1.06);
+        filter: blur(10px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.9s var(--ease),
+          filter 0.6s ease;
+      }
+      .d-media img.is-active {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+        z-index: 1;
+      }
+      #p-journeys {
+        width: 446px;
+        height: 308px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 7px;
+        gap: 7px;
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        justify-content: flex-end;
+        padding: 14px;
+        isolation: isolate;
+      }
+      .card img {
+        z-index: -2;
+        transition:
+          transform 0.9s var(--ease),
+          filter 0.5s;
+      }
+      .card:is(:hover, :focus-visible) img {
+        transform: scale(1.05);
+        filter: brightness(1.08);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          to top,
+          rgba(8, 11, 13, 0.88),
+          rgba(8, 11, 13, 0.35) 38%,
+          rgba(8, 11, 13, 0) 60%
+        );
+      }
+      .card strong {
+        font-size: 15.5px;
+        margin-bottom: 5px;
+      }
+      #p-regions {
+        width: 232px;
+        height: 218px;
+      }
+      .r-link {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        padding: 0 12px;
+        border-radius: 9px;
+        font-size: 15px;
+        transition: background 0.25s;
+      }
+      .menu-btn,
+      .sheet {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        .bar {
+          grid-template-columns: 1fr auto;
+        }
+        .desktop-nav {
+          display: none;
+        }
+        .menu-btn {
+          display: grid;
+          place-items: center;
+          width: 36px;
+          height: 32px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.12);
+          backdrop-filter: blur(10px);
+        }
+        .sheet {
+          display: block;
+          top: 68px;
+          left: 12px;
+          right: 12px;
+          padding: 10px;
+          max-height: calc(100svh - 90px);
+          overflow: auto;
+          overscroll-behavior: contain;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-6px) scale(0.98);
+          transform-origin: 50% 0;
+          transition:
+            opacity 0.3s ease,
+            transform 0.45s var(--ease),
+            visibility 0s linear 0.45s;
+        }
+        .sheet.open {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          transition-delay: 0s;
+        }
+        .sheet h3 {
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin: 10px 12px 6px;
+        }
+        .sheet a {
+          display: block;
+          padding: 10px 12px;
+          border-radius: 9px;
+          font-size: 15px;
+        }
+        body:has(.sheet.open) {
+          overflow: hidden;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          --morph: 0.01s;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation-duration: 0.01s !important;
+          animation-delay: 0s !important;
+          transition-duration: 0.01s !important;
+          transition-delay: 0s !important;
+        }
+        .panel,
+        .d-media img {
+          filter: none !important;
+        }
+      }
+      main {
+        padding: 8vw 6vw 5vw;
+        text-align: center;
+        background: #faf9f6;
+        color: #15191b;
+      }
+      main a:focus-visible {
+        outline-color: black;
+      }
+      main small {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+      h1 {
+        font:
+          400 clamp(26px, 3.3vw, 56px)/1.6 "Songti SC",
+          serif;
+        margin: 22px auto 6vw;
+        text-wrap: balance;
+      }
+      .collection {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(410px, 100%), 1fr));
+        text-align: left;
+        gap: 64px 3vw;
+        max-width: 1400px;
+        margin: auto;
+        color: #555;
+      }
+      .collection div {
+        aspect-ratio: 1.52;
+        overflow: hidden;
+      }
+      .collection img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease);
+      }
+      .collection a:hover img {
+        transform: scale(1.04);
+      }
+      .collection h2 {
+        font-size: clamp(21px, 2vw, 32px);
+        font-weight: 400;
+        margin: 22px 0 8px;
+        color: var(--ink);
+      }
+      footer {
+        border-top: 1px solid #ddd;
+        padding-top: 44px;
+        margin: 7vw 0 32px;
+        display: flex;
+        gap: 3vw;
+        justify-content: center;
+        font-size: 14px;
+      }
+      main p {
+        font-size: 13px;
+        color: #676767;
+      }
+      @media (max-height: 480px) {
+        .hero {
+          min-height: 320px;
+        }
+        .dd {
+          max-height: calc(100svh - 76px);
+          overflow-y: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="bar">
+        <a class="logo" href="../" aria-label="方馒头首页"
+          ><img src="../wordmark.svg" alt="THE FUN DAMENTAL 方馒头"
+        /></a>
+        <nav class="desktop-nav" id="nav" aria-label="主导航">
+          <ul class="links"></ul>
+          <div class="dd" id="dd"></div>
+        </nav>
+        <div class="actions">
+          <a class="cta" href="../contact/">微信咨询</a>
+          <button
+            class="menu-btn"
+            aria-label="打开菜单"
+            aria-controls="sheet"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <path
+                d="M2 5.5h12M2 10.5h12"
+                stroke="#fff"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet" id="sheet"></div>
+    </header>
+    <section class="hero" aria-label="方馒头原创旅行">
+      <div
+        class="hero-bg"
+        role="img"
+        aria-label="冰川河流蜿蜒穿过山谷，远处是雪山"
+      ></div>
+      <a class="scroll-cue" href="#collection" aria-label="向下查看原创旅行"
+        ><span>(</span><span>scroll down</span><span>)</span></a
+      >
+    </section>
+    <main id="collection">
+      <small>THE FUN DAMENTAL　 /　 ORIGINAL JOURNEYS</small>
+      <h1>为一件喜欢的小事，专程出发。</h1>
+      <div class="collection"></div>
+      <footer>
+        <a href="../">方馒头首页 ↗</a><a href="../services/">旅行服务 ↗</a
+        ><a href="../journal/">旅行志 ↗</a>
+      </footer>
+      <p>旅行企划研发中，暂未开放报名。摄影与生成画面均为示意。</p>
+    </main>
+    <script>
+      (() => {
+        const groups = [
+          [
+            "discover",
+            "发现",
+            [
+              [
+                "万有趣力",
+                "凭直觉，挑一件小东西。",
+                "../projects/#objects",
+                "library/flowers",
+              ],
+              [
+                "旅行志",
+                "从一只杯子的底足读起。",
+                "../journal/",
+                "library/porcelain",
+              ],
+              ["旅行伙伴", "和谁一起，走进一座城？", "../people/", "studio"],
+              [
+                "特别企划",
+                "给一年后的自己写封信。",
+                "../projects/#letter",
+                "library/tea",
+              ],
+            ],
+          ],
+          [
+            "journeys",
+            "旅行",
+            [
+              [
+                "原创旅行",
+                "循着好奇心，寻找下一站。",
+                "../journeys/",
+                "garden-mobile",
+              ],
+              ["旅行服务", "翻开一本行前特刊。", "../services/", "teahouse"],
+            ],
+          ],
+          [
+            "regions",
+            "目的地",
+            [
+              [
+                "云南 · 冬日寻香",
+                "去花市，给明早的餐桌挑一束花。",
+                "../journeys/garden-of-wonders/",
+                "garden",
+              ],
+              [
+                "景德镇 · 生活的形状",
+                "看看手指怎样记住一只杯子。",
+                "../journeys/shape-of-living/",
+                "hands",
+              ],
+              [
+                "云南 · 野趣之旅",
+                "在林子里，听一场雨停两次。",
+                "../journeys/wild-and-wonderful/",
+                "library/forest",
+              ],
+              [
+                "岭南 · 山以南的生活",
+                "在顺德，把一个上午留给早茶。",
+                "../journeys/south-of-the-mountains/",
+                "south",
+              ],
+            ],
+          ],
+        ];
+        const story = ["品牌故事", "../about/", "方馒头"];
+        const $ = (s) => document.querySelector(s),
+          nav = $("#nav"),
+          dd = $("#dd"),
+          header = $("#header"),
+          sheet = $("#sheet"),
+          btn = $(".menu-btn"),
+          links = $(".links");
+        const image = (name) =>
+          '<img src="../images/' + name + '.webp" alt="">';
+        const chevron =
+          '<svg width="8" height="5" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+        const order = groups.map((g) => g[0]);
+        for (const [id, title, items] of groups) {
+          links.insertAdjacentHTML(
+            "beforeend",
+            `<li><button class="trigger" data-menu="${id}" aria-controls="p-${id}" aria-expanded="false">${title}${chevron}</button></li>`,
+          );
+          const rows = items
+            .map(([name, desc, url, photo], i) => {
+              const text =
+                "<strong>" + name + "</strong><span>" + desc + "</span>";
+              if (id === "discover")
+                return `<a class="d-item" data-img="${i}" href="${url}">${text}</a>`;
+              if (id === "journeys")
+                return `<a class="card" href="${url}">${image(photo)}${text}</a>`;
+              return `<a class="r-link" href="${url}">${name}</a>`;
+            })
+            .join("");
+          const body =
+            id === "discover"
+              ? '<div class="d-list">' +
+                rows +
+                '</div><div class="d-media" aria-hidden="true">' +
+                items.map((i) => image(i[3])).join("") +
+                "</div>"
+              : rows;
+          dd.insertAdjacentHTML(
+            "beforeend",
+            `<div class="panel" id="p-${id}" data-panel="${id}" inert>${body}</div>`,
+          );
+          sheet.insertAdjacentHTML(
+            "beforeend",
+            "<h3>" +
+              title +
+              "</h3>" +
+              items
+                .map((i) => '<a href="' + i[2] + '">' + i[0] + "</a>")
+                .join(""),
+          );
+        }
+        links.insertAdjacentHTML(
+          "beforeend",
+          `<li><a class="plain-link" id="story-link" href="${story[1]}">${story[0]}</a></li>`,
+        );
+        sheet.insertAdjacentHTML(
+          "beforeend",
+          `<h3>${story[2]}</h3><a href="${story[1]}">${story[0]}</a>`,
+        );
+        const panels = [...dd.children],
+          triggers = [...nav.querySelectorAll(".trigger")],
+          PAD = 20;
+        let current = null,
+          timer;
+        function place(i) {
+          const box = header.getBoundingClientRect(),
+            w = panels[i].offsetWidth,
+            h = panels[i].offsetHeight;
+          const x =
+            Math.max(
+              box.left + 12,
+              Math.min(
+                triggers[i].getBoundingClientRect().left - PAD,
+                box.right - w - 12,
+              ),
+            ) - (dd.offsetParent || header).getBoundingClientRect().left;
+          for (const [key, value] of Object.entries({ x, w, h }))
+            dd.style.setProperty("--" + key, value + "px");
+        }
+        function open(i) {
+          clearTimeout(timer);
+          if (i === current) return;
+          const panel = panels[i];
+          if (current === null) {
+            dd.classList.add("instant", "snap");
+            panels.forEach((p) => {
+              p.classList.add("snap");
+              delete p.dataset.state;
+            });
+            place(i);
+            void dd.offsetWidth;
+            dd.classList.remove("snap");
+            panels.forEach((p) => p.classList.remove("snap"));
+            dd.classList.add("open");
+            requestAnimationFrame(() => dd.classList.remove("instant"));
+          } else {
+            const forward = i > current;
+            dd.classList.remove("instant");
+            panels[current].dataset.state = forward
+              ? "exit-left"
+              : "exit-right";
+            panel.classList.add("snap");
+            panel.dataset.state = forward ? "exit-right" : "exit-left";
+            void panel.offsetWidth;
+            panel.classList.remove("snap");
+            place(i);
+          }
+          panel.dataset.state = "active";
+          triggers.forEach((t, j) => {
+            t.setAttribute("aria-expanded", String(j === i));
+            panels[j].inert = i !== j;
+          });
+          current = i;
+        }
+        function close() {
+          clearTimeout(timer);
+          dd.classList.remove("open");
+          if (current !== null) {
+            delete panels[current].dataset.state;
+            panels[current].inert = true;
+          }
+          triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
+          current = null;
+        }
+        function schedule(ms = 140) {
+          clearTimeout(timer);
+          timer = setTimeout(close, ms);
+        }
+        triggers.forEach((t, i) => {
+          t.onpointerenter = (e) => {
+            if (e.pointerType === "mouse") open(i);
+          };
+          t.onclick = () => (current === i ? close() : open(i));
+          t.onkeydown = (e) => {
+            if (
+              e.key === "ArrowDown" ||
+              (e.key === "Tab" && !e.shiftKey && current === i)
+            ) {
+              e.preventDefault();
+              open(i);
+              panels[i].querySelector("a").focus();
+            }
+          };
+        });
+        $("#story-link").onpointerenter = (e) => {
+          if (e.pointerType === "mouse") schedule(60);
+        };
+        nav.onpointerenter = () => clearTimeout(timer);
+        dd.onpointerenter = () => clearTimeout(timer);
+        nav.onpointerleave = (e) => {
+          if (e.pointerType === "mouse") schedule();
+        };
+        nav.onfocusout = (e) => {
+          if (!nav.contains(e.relatedTarget)) schedule(0);
+        };
+        document.addEventListener("pointerdown", (e) => {
+          if (!nav.contains(e.target)) close();
+          if (!header.contains(e.target) && sheet.classList.contains("open"))
+            mobile(false);
+        });
+        function mobile(show) {
+          sheet.classList.toggle("open", show);
+          sheet.inert = !show;
+          btn.setAttribute("aria-expanded", String(show));
+          btn.setAttribute("aria-label", show ? "关闭菜单" : "打开菜单");
+        }
+        btn.onclick = () => mobile(!sheet.classList.contains("open"));
+        sheet.onclick = (e) => {
+          if (e.target.closest("a")) mobile(false);
+        };
+        header.onfocusout = (e) => {
+          if (!header.contains(e.relatedTarget)) mobile(false);
+        };
+        document.onkeydown = (e) => {
+          if (e.key !== "Escape") return;
+          if (current !== null) {
+            const trigger = triggers[current];
+            close();
+            trigger.focus();
+          }
+          if (sheet.classList.contains("open")) {
+            mobile(false);
+            btn.focus();
+          }
+        };
+        window.addEventListener("resize", () => {
+          if (innerWidth <= 860) close();
+          else mobile(false);
+          if (current !== null) place(current);
+        });
+        window.addEventListener("pagehide", () => {
+          close();
+          mobile(false);
+        });
+        const photos = [...document.querySelectorAll(".d-media img")],
+          items = [...document.querySelectorAll(".d-item")];
+        function preview(i) {
+          items.forEach((el, n) => {
+            el.classList.toggle("is-active", n === i);
+            photos[n].classList.toggle("is-active", n === i);
+          });
+        }
+        items.forEach((el, i) => {
+          el.onpointerenter = el.onfocus = () => preview(i);
+        });
+        preview(0);
+        const grid = $(".collection");
+        if (grid)
+          grid.innerHTML = groups[2][2]
+            .map(
+              ([name, desc, url, photo]) =>
+                `<a href="${url}"><div>${image(photo)}</div><h2>${name} ↗</h2>${desc}</a>`,
+            )
+            .join("");
+      })();
+    </script>
+  </body>
+</html>
