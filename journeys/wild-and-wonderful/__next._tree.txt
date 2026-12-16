@@ -1,6 +1,6 @@
-:HL["/travel/_next/static/css/239557f89fe61d89.css","style"]
+:HL["/travel/_next/static/css/bcd2e7b31baadefc.css","style"]
 :HL["/travel/_next/static/css/f56383d354776bbf.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"wild-and-wonderful","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"journeys","h":262240,"c":"$Q2"}]]
-0:{"b":"K1sAibqT5RHVOhesnSkI_","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"SujJVEh6MWciJv0ITUKtP","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
