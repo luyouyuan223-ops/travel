@@ -1,6 +1,6 @@
-:HL["/travel/_next/static/css/582b6a7a919ab0ff.css","style"]
+:HL["/travel/_next/static/css/d0b37ccb66ed5de5.css","style"]
 :HL["/travel/_next/static/css/da117556bdc8874e.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"dim-sum-arithmetic","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"journal","h":262240,"c":"$Q2"}]]
-0:{"b":"n9u4gMfzHg_4EgVnXi8pd","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"hBSU80p9WGVeNy9jSU5Bh","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
