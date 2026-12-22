@@ -1,6 +1,6 @@
-:HL["/travel/_next/static/css/d0b37ccb66ed5de5.css","style"]
+:HL["/travel/_next/static/css/9647fc20ed34b3eb.css","style"]
 :HL["/travel/_next/static/css/f56383d354776bbf.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"south-of-the-mountains","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"journeys","h":262240,"c":"$Q2"}]]
-0:{"b":"hBSU80p9WGVeNy9jSU5Bh","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"5lRUgYTR9Coh2zkhT0fZU","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

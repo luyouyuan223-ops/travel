@@ -1,4 +1,4 @@
-:HL["/travel/_next/static/css/d0b37ccb66ed5de5.css","style"]
+:HL["/travel/_next/static/css/9647fc20ed34b3eb.css","style"]
 :HL["/travel/_next/static/css/0e1ea23cd009406b.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"hBSU80p9WGVeNy9jSU5Bh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"5lRUgYTR9Coh2zkhT0fZU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
