@@ -2,4 +2,4 @@
 :HL["/travel/_next/static/css/0e1ea23cd009406b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"privacy","s":["_not-found","_global-error","journal","journeys","robots.txt","services","sitemap.xml"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"5w3wJnh3VsmghPOOD-Ike","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"uT2IWtA4wLh_TJYTRTcLG","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
