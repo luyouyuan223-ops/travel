@@ -1,4 +1,4 @@
-:HL["/travel/_next/static/css/9647fc20ed34b3eb.css","style"]
+:HL["/travel/_next/static/css/42ed02f7f036784f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"journeys","h":96,"c":"$Q2"}]]
-0:{"b":"5lRUgYTR9Coh2zkhT0fZU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JZ4SjLHk1hOejJ-kdOyZy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
