@@ -1,6 +1,6 @@
-:HL["/travel/_next/static/css/66f6b18f52fb3a25.css","style"]
+:HL["/travel/_next/static/css/eeea6a83b180d285.css","style"]
 :HL["/travel/_next/static/css/da117556bdc8874e.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"the-second-rain","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"journal","h":262240,"c":"$Q2"}]]
-0:{"b":"1qaWC6hJV9eevtY3dqhCo","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"5w3wJnh3VsmghPOOD-Ike","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

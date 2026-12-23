@@ -1,6 +1,6 @@
-:HL["/travel/_next/static/css/66f6b18f52fb3a25.css","style"]
+:HL["/travel/_next/static/css/eeea6a83b180d285.css","style"]
 :HL["/travel/_next/static/css/f56383d354776bbf.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"shape-of-living","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"journeys","h":262240,"c":"$Q2"}]]
-0:{"b":"1qaWC6hJV9eevtY3dqhCo","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"5w3wJnh3VsmghPOOD-Ike","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
